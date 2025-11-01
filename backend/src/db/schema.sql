@@ -1,0 +1,24 @@
+--users schema
+
+CREATE TABLE IF NOT EXISTS users (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+username VARCHAR(50) NOT NULL,
+email TEXT UNIQUE NOT NULL,
+password TEXT NOT NULL,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--tasks schema
+
+CREATE TABLE IF NOT EXISTS tasks (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+title TEXT NOT NULL,
+description TEXT,
+priority TEXT CHECK(priority IN ('Low', 'Medium', 'High')) NOT NULL DEFAULT 'Medium',
+due_date TEXT NOT NULL,
+status TEXT CHECk(status IN('Open', 'In Progress', 'Done')) NOT NULL DEFAULT 'Open',
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP, 
+user_id INTEGER NOT NULL,
+FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

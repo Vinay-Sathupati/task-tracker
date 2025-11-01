@@ -1,0 +1,43 @@
+POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+    "username": "rahul", 
+    "email":"rahul2021@email.com", 
+    "password":"rahul2021"
+}
+###
+
+POST http://localhost:3000/users/login/
+Content-Type: application/json
+
+{
+    "email":"rahul2021@email.com", 
+    "password":"rahul2021"
+}
+###
+
+POST http://localhost:3000/tasks/
+Content-Type: application/json
+Authorization: Bearer JWT_TOKEN
+
+{
+    "title": "company assignment", 
+    "description":"Need to complete MERN stack project assigned by company", 
+    "priority": "High", 
+    "dueDate": "11/1/2025", 
+    "status": "In Progress"
+}
+###
+
+GET http://localhost:3000/tasks/
+Content-Type: application/json
+Authorization: Bearer JWT_TOKEN
+
+###
+
+DELETE http://localhost:3000/tasks/2/
+Content-Type: application/json
+Authorization: Bearer JWT_TOKEN
+
+###
