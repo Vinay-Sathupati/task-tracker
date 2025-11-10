@@ -66,6 +66,27 @@ task-tracker/
 | `DELETE` | `/tasks/:id` | Delete a task |
 
 
+## 🧩 Table Schema
+
+**users Table**
+
+| Column       | Type           |
+| ------------ | -------------- |
+| `id`         | INTEGER        |
+| `username`   | VARCHAR(50)    |
+| `password`   | TEXT           |
+| `created_at` | DATETIME       |
+
+**tasks Table**
+
+| Column        | Type     |
+| ------------- | -------- |
+| `id`          | INTEGER  |
+| `title`       | TEXT     |
+| `due_date`    | TEXT     |
+| `created_at`  | DATETIME |
+| `user_id`     | INTEGER  |
+
 
 ## 🔐 JWT Authentication Flow
 
